@@ -1,1 +1,79 @@
-placeholder
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: white;
+    font-family: cursive;
+    background: linear-gradient(135deg, rgb(32, 54, 55), rgb(52, 83, 84),  rgb(78, 121, 123));
+}
+
+.authorizer {
+    width: 350px;
+    padding: 40px;
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 20px;
+    text-align: center;
+    backdrop-filter: blur(10px);
+    /*very nieche knowlede haha*/
+}
+
+.authorizer h1 {
+    color: yellow;
+    font-size: 40px;
+    margin-bottom: 40px;
+}
+
+input {
+    width: 100%;
+    padding: 15px;
+    border: none;
+    color: white;
+    margin: 10px 0;
+    border-radius: 10px;
+    background-color: black;
+}
+
+button {
+    width: 100%;
+    padding: 15px;
+    margin-top: 15px;
+    border: none;
+    border-radius: 10px;
+    background: orange;
+    font-size: 20px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+button:hover {
+    background-color: rgb(248, 188, 76);
+}
+
+a {
+    display: block;
+    margin-top: 20px;
+    color: orange;
+}
+
+.main {
+    text-align: center;
+}
+
+.info {
+    display: flex;
+    justify-content: space-between;
+    font-size: 25px;
+}
+
+canvas {
+    background: linear-gradient(skyblue, white);
+    border: 5px solid black;
+    border-radius: 15px;
+}
