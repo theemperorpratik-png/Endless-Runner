@@ -12,9 +12,9 @@
     <div class="authorizer">
         <h1>ENDLESS RUNNER</h1>
         <h2>LOGIN</h2>
-        <form>
-            <input type="text" placeholder="Username">
-            <input type="password" placeholder="Password">
+        <form action="/login" method="post">
+            <input name="username" required type="text" placeholder="Username">
+            <input type="password" name="password" required placeholder="Password">
             <button>GOOO</button>
             <a href="/register">
                 Create account/Register
