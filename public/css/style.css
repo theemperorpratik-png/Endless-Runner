@@ -77,3 +77,15 @@ canvas {
     border: 5px solid black;
     border-radius: 15px;
 }
+table {
+    width: 100%;
+    margin-top: 19px;
+    border-collapse: collapse;
+}
+td,th{
+    padding:12px;
+    border-bottom:1px solid white;
+}
+th{
+    color:rgb(255, 238, 0);
+}
