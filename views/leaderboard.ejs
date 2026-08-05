@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LEADERBOARD</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+
+<body>
+    <div class="authorizer">
+        <h1>
+            🏆 Leaderboard
+        </h1>
+        <table>
+            <tr>
+                <th>
+                    Player
+                </th>
+                <th>
+                    Score
+                </th>
+
+                <th>
+                    Coins
+                </th>
+
+            </tr>
+            <!-- some crazy trick to loop -->
+            <% users.forEach(user=> { %>
+                <tr>
+                    <td>
+                        <%= user.username %>
+                    </td>
+                    <td>
+                        <%= user.highScore %>
+                    </td>
+                    <td>
+                        <%= user.coins %>
+                    </td>
+                </tr>
+                <% }) %>
+        </table>
+        <a href="/game">
+            Back to game
+        </a>
+    </div>
+</body>
+
+</html>
