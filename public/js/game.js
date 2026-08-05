@@ -63,6 +63,8 @@ function drawPlayer() {
 //now i need a gameloop function to request animation and stuff
 function gameLoop() {
     if (gameState === "menu") {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+ctx.drawImage(backgroundImage, 0, 0, canvas.width, canvas.height);
         ctx.textAlign = "center";
         ctx.fillStyle = "white";
         ctx.font = "40px Arial";
@@ -129,6 +131,7 @@ function gameLoop() {
             if (score > highScore) {
                 highScore = score
             }
+            saveScore()
         }
     })
     //now for coin collison(took help from ai)
@@ -249,12 +252,6 @@ function checkCollision(player, obstacle) {
         player.y + player.height > obstacle.y
     )
 }
-//for restarting game
-document.addEventListener("keydown", (event) => {
-    if (event.code === "KeyR" && !runState) {
-        location.reload()
-    }
-})
 //for creating coin
 function createCoin() {
     return {
@@ -287,7 +284,21 @@ function updateCoins() {
         return coin.x > -30;
     })
 }
-
+//to save score in database
+async function saveScore() {
+    await fetch("/game/save-score",{
+        method: "POST",
+        headers:{
+            "Content-type":"application/json"
+        },
+        body:JSON.stringify({
+        score:score,
+        coins:totalCoins
+    })
+    }
+    
+)
+}
 
 
 
