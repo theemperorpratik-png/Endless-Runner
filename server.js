@@ -3,6 +3,10 @@ const express = require("express")
 const mongoose = require("mongoose")
 mongoose.connect("mongodb://127.0.0.1:27017/endlessRunner").then(()=> console.log("MongoDb connected")).catch(err => console.log(err))
 const app = express()
+//to enable json reading
+app.use(express.json())
+app.use(express.urlencoded({extended:true}))
+const gameRoutes = require("./routes/game")
 //setting up sessions ahh
 app.use(session({
     secret: "ninja-secret-key",
@@ -55,19 +59,40 @@ app.get("/login",(req,res)=>{
 app.get("/register",(req,res)=>{
     res.render("register")
 })
-app.get("/game",(req,res)=>{
-    //login check
-    if(!req.session.userId){
+app.get("/game", async (req, res) => {
+    if (!req.session.userId) {
         return res.redirect("/login")
     }
-    res.render("game")
-})
-//addin logout
-app.get("/logout",(req,res)=>{
-    req.session.destroy(()=>{
-        res.redirect("/login")
+    const user = await User.findById(req.session.userId)
+    res.render("game", {
+        username: user.username
     })
 })
+//addin logout
+app.get("/logout",async (req, res) => {
+    if (!req.session.userId) {
+        return res.redirect("/login")
+    }
+    const user = await User.findById(req.session.userId)
+    res.render("game", {
+        username: user.username
+    })
+})
+//adding route for leaderboard
+app.get("/leaderboard", async(req,res)=>{
+    try{
+        const users = await User.find()
+        .sort({highscore:-1})
+        .limit(10)
+        res.render("leaderboard",{
+            users:users
+        })
+    }catch(err){
+        res.send("Eroor Loading Leaderboard")
+    }
+})
+//saving score
+app.use("/game", gameRoutes)
 app.listen(3000,()=>{
     console.log("Server runin on port 3k lil vros")
 })
