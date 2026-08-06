@@ -15,6 +15,29 @@ let gameSpeed = 4
 let obstacles = []
 let coins = []
 let totalCoins = 0
+//now adding different platforms
+let platforms = [
+    {
+        x: 1000,
+        y: 280,
+        width: 180,
+        height: 20
+    },
+    {
+        x: 140,
+        y: 230,
+        width: 180,
+        height:20
+    },
+    {
+        x: 1800,
+        y: 310,
+        width: 200,
+        height: 20
+    }
+]
+//countdown
+let countdown = 3
 //loading images
 const runnerImage = new Image()
 runnerImage.src = "/images/runner.png"
@@ -26,6 +49,8 @@ const backgroundImage = new Image()
 backgroundImage.src = "/images/background.png"
 const groundImage = new Image()
 groundImage.src = "/images/ground.png"
+//jump button for mobile
+const jumpBtn = document.getElementById("jumpBtn");
 //now lets think vertically i need to add jumping and stuff
 let velocityY = 0
 let gravity = 0.7
@@ -92,29 +117,33 @@ ctx.drawImage(backgroundImage, 0, 0, canvas.width, canvas.height);
         requestAnimationFrame(gameLoop)
         return
     }
-    //updated the game over menu to be more informative
-    if (gameState === "gameover") {
-        ctx.fillStyle = "rgba(0,0,0,0.6)"
+    //improving game over
+    if(gameState === "gameover") {
+        ctx.fillStyle = "rgba(0,0,0,0.7)"
         ctx.fillRect(
             0,
             0,
             canvas.width,
             canvas.height
-        );
-        ctx.textAlign = "center"
-        ctx.fillStyle = "white"
+        )
+        ctx.fillStyle="white"
         ctx.font = "50px Arial"
         ctx.fillText(
             "GAME OVER",
-            canvas.width / 2,
+            300,
             150
         )
-        ctx.font = "25px Arial";
-        ctx.fillText( "Score: " + score, canvas.width / 2, 210)
-        ctx.fillText("High Score: " + highScore, canvas.width / 2,250)
-        ctx.fillText("Press R to Restart",canvas.width / 2, 300)
-        ctx.textAlign = "left"
-        requestAnimationFrame(gameLoop)
+        ctx.font="25px Arial"
+        ctx.fillText(
+            "Score: "+score,
+            380,
+            210
+        )
+        ctx.fillText(
+            "Press R to Restart",
+            320,
+            260
+        )
         return
     }
     //calling em functions
@@ -155,6 +184,27 @@ ctx.drawImage(backgroundImage, 0, 0, canvas.width, canvas.height);
         velocityY = 0
         jumping = false
     }
+    // platforms.forEach(platform=>{
+    //     if(
+    //     player.x < platform.x + platform.width &&
+
+    //     player.x + player.width > platform.x &&
+
+    //     player.y + player.height >= platform.y &&
+
+    //     player.y + player.height <= platform.y + platform.height &&
+
+    //     velocityY >= 0
+    //     ){
+
+    //     player.y = platform.y - player.height
+
+    //     velocityY = 0
+
+    //     jumping = false
+
+    // }
+    // })
     //moving illusion
     groundX -= gameSpeed
     if (groundX <= -50) {
@@ -177,12 +227,12 @@ gameLoop()
 document.addEventListener("keydown", function (event) {
     // Start game
     if (event.code === "Enter" && gameState === "menu") {
-        gameState = "playing";
+        gameState="playing"
     }
     // Jump
     if (event.code === "Space" && gameState === "playing" && jumping === false) {
-        velocityY = -15;
-        jumping = true;
+        velocityY = -15
+        jumping = true
     }
     // to Pause
     if (event.code === "KeyP") {
@@ -212,6 +262,25 @@ function drawGround() {
         30
     )
 }
+//drawing platforms (this is added a lot later so i need to work a bit)
+function drawPlatforms() {
+    platforms.forEach(platform=>{
+        ctx.fillStyle = "brown"
+        ctx.fillRect(
+            platform.x,
+            platform.y,
+            platform.width,
+            platform.height
+        )
+    })
+}
+//updating platforms
+// function updatePlatforms(){
+//     platforms = platforms.filter(platform => {
+//         platform.x -= gameSpeed
+//         return platform.x + platform.width > 0
+//     })
+// } i wont add this maybe later as a update but a lot complacations started to be involved which im not ready for 
 function drawBackground() {
     ctx.drawImage(
         backgroundImage,
@@ -284,6 +353,28 @@ function updateCoins() {
         return coin.x > -30;
     })
 }
+//mobile controls
+function jump() {
+    if (gameState === "playing" && !jumping) {
+        velocityY = -15
+        jumping = true
+    }
+}
+jumpBtn.addEventListener("touchstart", function(e) {
+    e.preventDefault()
+    jump()
+})
+jumpBtn.addEventListener("click", jump)
+//
+// function startCountdown(){
+//     let timer = setInterval(()=>{
+//         countdown--;
+//         if(countdown <= 0){
+//             clearInterval(timer);
+//             gameState="playing";
+//         }
+//     },1000)
+// }
 //to save score in database
 async function saveScore() {
     await fetch("/game/save-score",{
