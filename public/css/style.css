@@ -89,3 +89,38 @@ td,th{
 th{
     color:rgb(255, 238, 0);
 }
+.container {
+    text-align: center;
+}
+.info{
+    display: flex;
+    justify-content: space-between;
+    font-size: 25px;
+    margin-bottom: 10px;
+}
+/* .pinfo{
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    gap:15px;
+    flex-wrap:wrap;
+    margin-bottom:15px;
+} */
+
+.pinfo a{
+    display:inline-block;
+    margin:0;
+}
+#jumpBtn {
+    margin-top: 20px;
+    width: 200px;
+    display: none;
+
+}
+/* media quiries for small devices */
+@media(max-width:700px){
+    canvas{
+        width:95vw;
+        height:auto;
+    }
+}
