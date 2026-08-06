@@ -1,7 +1,8 @@
+require("dotenv").config()
 const session = require("express-session")
 const express = require("express")
 const mongoose = require("mongoose")
-mongoose.connect("mongodb://127.0.0.1:27017/endlessRunner").then(()=> console.log("MongoDb connected")).catch(err => console.log(err))
+mongoose.connect(process.env.MONGO_URI).then(()=> console.log("MongoDb connected")).catch(err => console.log(err))
 const app = express()
 //to enable json reading
 app.use(express.json())
@@ -9,7 +10,7 @@ app.use(express.urlencoded({extended:true}))
 const gameRoutes = require("./routes/game")
 //setting up sessions ahh
 app.use(session({
-    secret: "ninja-secret-key",
+    secret: process.env.SESSION_SECRET,
     resave: false,
     saveUninitialized: false
 }))
@@ -69,20 +70,16 @@ app.get("/game", async (req, res) => {
     })
 })
 //addin logout
-app.get("/logout",async (req, res) => {
-    if (!req.session.userId) {
-        return res.redirect("/login")
-    }
-    const user = await User.findById(req.session.userId)
-    res.render("game", {
-        username: user.username
+app.get("/logout",(req,res)=>{
+    req.session.destroy(()=>{
+        res.redirect("/login")
     })
 })
 //adding route for leaderboard
 app.get("/leaderboard", async(req,res)=>{
     try{
         const users = await User.find()
-        .sort({highscore:-1})
+        .sort({highScore:-1})
         .limit(10)
         res.render("leaderboard",{
             users:users
@@ -93,6 +90,8 @@ app.get("/leaderboard", async(req,res)=>{
 })
 //saving score
 app.use("/game", gameRoutes)
-app.listen(3000,()=>{
-    console.log("Server runin on port 3k lil vros")
+//for dynamic port
+const PORT = process.env.PORT || 3000
+app.listen(PORT,()=>{
+    console.log(`server is runin on port:${PORT}`)
 })
