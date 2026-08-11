@@ -11,7 +11,7 @@ let gameState = "menu" // menu, playing, paused, gameover
 let highScore = 0
 let score = 0
 let groundX = 0
-let gameSpeed = 4
+let gameSpeed = 8
 let obstacles = []
 let coins = []
 let totalCoins = 0
@@ -53,7 +53,7 @@ groundImage.src = "/images/ground.png"
 const jumpBtn = document.getElementById("jumpBtn");
 //now lets think vertically i need to add jumping and stuff
 let velocityY = 0
-let gravity = 0.7
+let gravity = 1.4
 let jumping = false
 //creating player object
 let player = {
@@ -231,7 +231,7 @@ document.addEventListener("keydown", function (event) {
     }
     // Jump
     if (event.code === "Space" && gameState === "playing" && jumping === false) {
-        velocityY = -15
+        velocityY = -21
         jumping = true
     }
     // to Pause
@@ -356,7 +356,7 @@ function updateCoins() {
 //mobile controls
 function jump() {
     if (gameState === "playing" && !jumping) {
-        velocityY = -15
+        velocityY = -21
         jumping = true
     }
 }
