@@ -1,4 +1,4 @@
-# 🎮 Endless_Runner
+# Endless_Runner
 Endless Runner is a full stack runner game put together using EJS(HTML), CSS, JS, Node.js, Express and MongoDB.
 
 Play as Steve(A minecraft character), dogde obstacles(rocks), collect as many coins as possible while your score keeps increasing and compete in the leaderboard.
